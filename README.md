@@ -1,22 +1,15 @@
-# RemotePlay Web Client
+# RemotePlay
 
-Hosted on GitHub Pages.
+Improved web client — direct IP connection (no signaling server required).
 
-## Enable GitHub Pages
+## Live Site
 
-1. Go to the repository Settings → Pages
-2. Source: Deploy from a branch
-3. Branch: `main` / `/ (root)`
-4. Save
+https://qixeley.github.io/remote-play/
 
-The site will be available at: **https://qixeley.github.io/remote-play/**
+## How to use
 
-## Signaling Server
+1. Start the RemotePlay Android app and begin sharing.
+2. Note the IP address shown on the phone.
+3. Open this page, enter the IP, and click Connect.
 
-GitHub Pages is static only. You still need a signaling server for pairing.
-
-Options:
-- Run the Node.js server locally (`cd server && npm start`) and set `SIGNALING_URL` in `app.js` to `ws://YOUR_LOCAL_IP:8080`
-- Deploy the server to Glitch, Render, Railway, or any free Node host and update the URL to `wss://your-server`
-
-The Android app and server source are in the original project archive.
+The phone must be running a WebSocket server on port **8765** (same approach as [RemotePhone](https://github.com/dpk404/remote-phone)).
