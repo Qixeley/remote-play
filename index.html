@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RemotePlay - Android Screen Mirror</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Pairing Screen -->
+    <div id="pairing-screen" class="screen active">
+      <div class="container">
+        <h1>RemotePlay</h1>
+        <p class="subtitle">Control your Android device from the browser</p>
+        <div class="pair-box">
+          <div class="tabs">
+            <button class="tab active" data-tab="code">Enter Code</button>
+            <button class="tab" data-tab="qr">Scan QR</button>
+          </div>
+          <div id="code-panel" class="panel active">
+            <input type="text" id="pair-code" placeholder="Enter 6-digit code" maxlength="6" autocomplete="off">
+            <button id="connect-btn" class="primary-btn">Connect</button>
+          </div>
+          <div id="qr-panel" class="panel">
+            <div id="qr-reader" style="width:100%"></div>
+            <p>Point camera at the QR code on your phone</p>
+          </div>
+        </div>
+        <div class="status" id="status">Ready to pair</div>
+      </div>
+    </div>
+
+    <!-- Mirror Screen -->
+    <div id="mirror-screen" class="screen">
+      <div class="toolbar">
+        <div class="logo">RemotePlay</div>
+        <div class="controls">
+          <button id="quality-btn" title="Quality">Quality</button>
+          <button id="audio-toggle" title="Audio">🔊</button>
+          <button id="screenshot-btn" title="Screenshot">📷</button>
+          <button id="record-btn" title="Record">⏺</button>
+          <button id="fullscreen-btn" title="Fullscreen">⛶</button>
+          <button id="disconnect-btn" class="danger" title="Disconnect">Disconnect</button>
+        </div>
+      </div>
+      <div id="video-container">
+        <video id="remote-video" autoplay playsinline muted></video>
+        <div id="overlay" class="overlay">
+          <!-- Virtual gamepad can go here -->
+          <div id="gamepad-overlay" class="hidden">
+            <!-- Simple virtual buttons -->
+          </div>
+        </div>
+        <div id="stats-overlay" class="stats">
+          <span id="latency">Latency: --</span>
+          <span id="fps">FPS: --</span>
+          <span id="bitrate">Bitrate: --</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/qr-scanner@1.4.2/qr-scanner.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
